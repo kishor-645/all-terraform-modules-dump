@@ -35,7 +35,7 @@ Simplified architecture focused on core infrastructure components.
 - Two-stage deployment process
 - Lower cost footprint
 
-### 3. **claude-terraform-module-kishor/**
+### 3. **terraform-infrastructure-modules/**
 Modular Terraform component library for custom deployments.
 
 ---
@@ -132,7 +132,7 @@ Each project contains detailed documentation:
 │   ├── pipelines/                    # Azure DevOps pipeline configs
 │   └── docs/
 │
-└── claude-terraform-module-kishor/   # Module library
+└── terraform-infrastructure-modules/ # Module library
     ├── modules/                      # Reusable components
     └── environments/                 # Environment-specific configs
 ```
@@ -244,7 +244,27 @@ This infrastructure code is provided as-is for educational and enterprise use.
 
 ---
 
-## 🤝 Contributing
+## ⚠️ Important Security Notes
+
+**Before deploying this infrastructure:**
+
+1. **Example Passwords** - All example passwords (`ChangeMe123!@#`) must be changed
+2. **Azure Key Vault** - Store all sensitive values in Azure Key Vault, not in code
+3. **Environment Variables** - Use `.env.local` files (added to .gitignore) for local development
+4. **Terraform State** - `.tfstate` files contain sensitive data - store in secured Azure Storage backend
+5. **Access Control** - Implement proper Azure RBAC for infrastructure access
+6. **Secrets Management** - Use Azure DevOps secrets or GitHub Secrets for CI/CD pipelines
+
+**Default Credentials Table:**
+| Resource | Default Username | Required Action |
+|----------|-----------------|-----------------|
+| VMs (Jumpbox/Agent) | `azureuser` | Change password before production |
+| PostgreSQL | `azureadmin` | Set strong password via variables |
+| All Resources | N/A | Use managed identities where possible |
+
+---
+
+
 
 For modifications or improvements:
 1. Review the architecture documentation

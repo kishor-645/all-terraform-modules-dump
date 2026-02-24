@@ -1,1 +1,0 @@
-# claude-terraform-module-kishor
